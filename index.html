@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सरकारी नौकरी पोर्टल - Government Jobs in India</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { Search, MapPin, Clock, DollarSign, ExternalLink, Filter, RefreshCw, LogOut, User, Heart, Bookmark, Mail, Eye, EyeOff } = lucide;
+
+        function SarkariJobPortal() {
+            const [currentUser, setCurrentUser] = useState(null);
+            const [users, setUsers] = useState([]);
+            const [showAuthModal, setShowAuthModal] = useState(false);
+            const [isLogin, setIsLogin] = useState(true);
+            const [authError, setAuthError] = useState('');
+            const [formData, setFormData] = useState({
+                name: '',
+                email: '',
+                password: '',
+                confirmPassword: '',
+                phone: '',
+                qualification: ''
+            });
+            const [showPassword, setShowPassword] = useState(false);
+            const [jobs, setJobs] = useState([]);
+            const [filteredJobs, setFilteredJobs] = useState([]);
+            const [loading, setLoading] = useState(true);
+            const [searchTerm, setSearchTerm] = useState('');
+            const [categoryFilter, setCategoryFilter] = useState('all');
+            const [lastUpdated, setLastUpdated] = useState(new Date());
+            const [refreshing, setRefreshing] = useState(false);
+            const [savedJobs, setSavedJobs] = useState([]);
+
+            const sarkariJobs = [
+                {
+                    id: 1,
+                    title: 'Indian Administrative Service (IAS)',
+                    organization: 'UPSC',
+                    category: 'Civil Services',
+                    vacancies: '1105',
+                    location: 'All India',
+                    applicationDeadline: '24-06-2026',
+                    postedDate: '01-05-2026',
+                    salary: 'Based on 7th CPC',
+                    qualification: "Bachelor's Degree",
+                    link: 'https://www.upsc.gov.in',
+                    status: 'Active'
+                },
+                {
+                    id: 2,
+                    title: 'SBI Clerk - Junior Associate',
+                    organization: 'State Bank of India',
+                    category: 'Banking',
+                    vacancies: '8000+',
+                    location: 'All India',
+                    applicationDeadline: '04-06-2026',
+                    postedDate: '15-05-2026',
+                    salary: '₹18,000 - ₹23,000',
+                    qualification: '12th Pass',
+                    link: 'https://www.sbi.co.in/careers',
+                    status: 'Active'
+                },
+                {
+                    id: 3,
+                    title: 'Railway Assistant Station Master',
+                    organization: 'RRB',
+                    category: 'Railways',
+                    vacancies: '12000+',
+                    location: 'Pan-India',
+                    applicationDeadline: '19-05-2026',
+                    postedDate: '20-04-2026',
+                    salary: '₹19,900 - ₹29,200',
+                    qualification: '12th Pass',
+                    link: 'https://www.rrbonlinereg.co.in',
+                    status: 'Active'
+                },
+                {
+                    id: 4,
+                    title: 'SSC Combined Graduate Level',
+                    organization: 'Staff Selection Commission',
+                    category: 'Civil Services',
+                    vacancies: '4000+',
+                    location: 'All India',
+                    applicationDeadline: '10-06-2026',
+                    postedDate: '02-05-2026',
+                    salary: '₹25,500 - ₹81,100',
+                    qualification: "Bachelor's Degree",
+                    link: 'https://www.ssc.nic.in',
+                    status: 'Active'
+                },
+                {
+                    id: 5,
+                    title: 'Agniveer (Armed Forces)',
+                    organization: 'Ministry of Defence',
+                    category: 'Defense',
+                    vacancies: '5000',
+                    location: 'All India',
+                    applicationDeadline: '31-05-2026',
+                    postedDate: '01-05-2026',
+                    salary: '₹30,000/month',
+                    qualification: '12th Pass',
+                    link: 'https://www.joinindianarmy.nic.in',
+                    status: 'Active'
+                },
+                {
+                    id: 6,
+                    title: 'NTPC Graduate Trainee',
+                    organization: 'NTPC Limited',
+                    category: 'PSU',
+                    vacancies: '1000+',
+                    location: 'All India',
+                    applicationDeadline: '15-06-2026',
+                    postedDate: '15-05-2026',
+                    salary: '₹35,400+',
+                    qualification: "B.Tech/B.E",
+                    link: 'https://www.ntpc.co.in/career',
+                    status: 'Active'
+                },
+                {
+                    id: 7,
+                    title: 'CGHS Staff Nurse',
+                    organization: 'Ministry of Health',
+                    category: 'Healthcare',
+                    vacancies: '500+',
+                    location: 'All India',
+                    applicationDeadline: '20-06-2026',
+                    postedDate: '20-05-2026',
+                    salary: '₹26,900 - ₹42,400',
+                    qualification: 'Nursing Diploma/Degree',
+                    link: 'https://www.cghs.gov.in',
+                    status: 'Active'
+                },
+                {
+                    id: 8,
+                    title: 'Delhi Police Constable',
+                    organization: 'Delhi Police',
+                    category: 'Police',
+                    vacancies: '6000+',
+                    location: 'Delhi',
+                    applicationDeadline: '31-05-2026',
+                    postedDate: '10-05-2026',
+                    salary: '₹21,700 - ₹35,800',
+                    qualification: '12th Pass',
+                    link: 'https://www.delhipolice.gov.in',
+                    status: 'Active'
+                }
+            ];
+
+            useEffect(() => {
+                const timer = setTimeout(() => {
+                    setJobs(sarkariJobs);
+                    setFilteredJobs(sarkariJobs);
+                    setLoading(false);
+                }, 1000);
+                return () => clearTimeout(timer);
+            }, []);
+
+            useEffect(() => {
+                if (currentUser) {
+                    const saved = localStorage.getItem(`savedJobs_${currentUser.userId}`);
+                    if (saved) {
+                        setSavedJobs(JSON.parse(saved));
+                    }
+                }
+            }, [currentUser]);
+
+            useEffect(() => {
+                let filtered = jobs;
+
+                if (categoryFilter !== 'all') {
+                    filtered = filtered.filter(job => job.category === categoryFilter);
+                }
+
+                if (searchTerm) {
+                    filtered = filtered.filter(job =>
+                        job.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                        job.organization.toLowerCase().includes(searchTerm.toLowerCase())
+                    );
+                }
+
+                setFilteredJobs(filtered);
+            }, [searchTerm, categoryFilter, jobs]);
+
+            const generateUserId = () => {
+                return 'SARK' + Date.now().toString().slice(-8);
+            };
+
+            const handleRegister = (e) => {
+                e.preventDefault();
+                setAuthError('');
+
+                if (!formData.name || !formData.email || !formData.password) {
+                    setAuthError('Please fill all required fields');
+                    return;
+                }
+
+                if (formData.password !== formData.confirmPassword) {
+                    setAuthError('Passwords do not match');
+                    return;
+                }
+
+                if (users.some(u => u.email === formData.email)) {
+                    setAuthError('Email already registered');
+                    return;
+                }
+
+                const newUser = {
+                    userId: generateUserId(),
+                    name: formData.name,
+                    email: formData.email,
+                    password: formData.password,
+                    phone: formData.phone,
+                    qualification: formData.qualification,
+                    registeredDate: new Date().toLocaleDateString(),
+                    appliedJobs: []
+                };
+
+                setUsers([...users, newUser]);
+                setCurrentUser(newUser);
+                setShowAuthModal(false);
+                resetForm();
+                localStorage.setItem('users', JSON.stringify([...users, newUser]));
+                localStorage.setItem(`savedJobs_${newUser.userId}`, JSON.stringify([]));
+            };
+
+            const handleLogin = (e) => {
+                e.preventDefault();
+                setAuthError('');
+
+                const user = users.find(u => u.email === formData.email && u.password === formData.password);
+
+                if (!user) {
+                    setAuthError('Invalid email or password');
+                    return;
+                }
+
+                setCurrentUser(user);
+                setShowAuthModal(false);
+                resetForm();
+            };
+
+            const handleLogout = () => {
+                setCurrentUser(null);
+                setSavedJobs([]);
+                resetForm();
+            };
+
+            const resetForm = () => {
+                setFormData({
+                    name: '',
+                    email: '',
+                    password: '',
+                    confirmPassword: '',
+                    phone: '',
+                    qualification: ''
+                });
+                setAuthError('');
+                setShowPassword(false);
+            };
+
+            const toggleSaveJob = (jobId) => {
+                if (!currentUser) {
+                    setShowAuthModal(true);
+                    return;
+                }
+
+                let newSavedJobs;
+                if (savedJobs.includes(jobId)) {
+                    newSavedJobs = savedJobs.filter(id => id !== jobId);
+                } else {
+                    newSavedJobs = [...savedJobs, jobId];
+                }
+
+                setSavedJobs(newSavedJobs);
+                localStorage.setItem(`savedJobs_${currentUser.userId}`, JSON.stringify(newSavedJobs));
+            };
+
+            const handleRefresh = () => {
+                setRefreshing(true);
+                setTimeout(() => {
+                    setLastUpdated(new Date());
+                    setRefreshing(false);
+                }, 1500);
+            };
+
+            const categories = ['all', ...new Set(jobs.map(job => job.category))];
+
+            const daysUntilDeadline = (deadline) => {
+                const [day, month, year] = deadline.split('-').map(Number);
+                const deadlineDate = new Date(year, month - 1, day);
+                const today = new Date();
+                const diff = Math.ceil((deadlineDate - today) / (1000 * 60 * 60 * 24));
+                return diff;
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+                    {/* Header */}
+                    <header className="sticky top-0 z-50 border-b border-slate-700/50 bg-slate-900/95 backdrop-blur-md">
+                        <div className="max-w-7xl mx-auto px-4 py-6">
+                            <div className="flex items-center justify-between mb-6">
+                                <div>
+                                    <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                                        सरकारी नौकरी पोर्टल
+                                    </h1>
+                                    <p className="text-slate-400 text-sm mt-1">Latest Government Jobs in India</p>
+                                </div>
+                                <div className="flex items-center gap-4">
+                                    <button
+                                        onClick={handleRefresh}
+                                        className={`flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all ${refreshing ? 'animate-spin' : ''}`}
+                                    >
+                                        <RefreshCw size={18} />
+                                    </button>
+
+                                    {currentUser ? (
+                                        <div className="flex items-center gap-4">
+                                            <div className="text-right">
+                                                <p className="text-white font-semibold text-sm">{currentUser.name}</p>
+                                                <p className="text-blue-400 text-xs font-mono">{currentUser.userId}</p>
+                                            </div>
+                                            <button
+                                                onClick={handleLogout}
+                                                className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors"
+                                            >
+                                                <LogOut size={18} />
+                                                Logout
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <button
+                                            onClick={() => {
+                                                setShowAuthModal(true);
+                                                setIsLogin(true);
+                                                resetForm();
+                                            }}
+                                            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors"
+                                        >
+                                            <User size={18} />
+                                            Login
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+
+                            <p className="text-slate-400 text-xs">
+                                Last updated: {lastUpdated.toLocaleString('en-IN')}
+                            </p>
+                        </div>
+                    </header>
+
+                    {/* Auth Modal */}
+                    {showAuthModal && (
+                        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                            <div className="bg-slate-800 border border-slate-700 rounded-xl max-w-md w-full p-8">
+                                <h2 className="text-2xl font-bold text-white mb-6">
+                                    {isLogin ? 'Login to Your Account' : 'Create New Account'}
+                                </h2>
+
+                                {authError && (
+                                    <div className="bg-red-500/20 border border-red-500/50 text-red-300 px-4 py-3 rounded-lg mb-4 text-sm">
+                                        {authError}
+                                    </div>
+                                )}
+
+                                <form onSubmit={isLogin ? handleLogin : handleRegister} className="space-y-4">
+                                    {!isLogin && (
+                                        <>
+                                            <div>
+                                                <label className="text-slate-300 text-sm font-medium block mb-2">Full Name</label>
+                                                <input
+                                                    type="text"
+                                                    value={formData.name}
+                                                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                                                    placeholder="Your Full Name"
+                                                />
+                                            </div>
+                                        </>
+                                    )}
+
+                                    <div>
+                                        <label className="text-slate-300 text-sm font-medium block mb-2">Email Address</label>
+                                        <input
+                                            type="email"
+                                            value={formData.email}
+                                            onChange={(e) => setFormData({...formData, email: e.target.value})}
+                                            className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                                            placeholder="your.email@example.com"
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="text-slate-300 text-sm font-medium block mb-2">Password</label>
+                                        <div className="relative">
+                                            <input
+                                                type={showPassword ? 'text' : 'password'}
+                                                value={formData.password}
+                                                onChange={(e) => setFormData({...formData, password: e.target.value})}
+                                                className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                                                placeholder="Enter password"
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={() => setShowPassword(!showPassword)}
+                                                className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-300"
+                                            >
+                                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    {!isLogin && (
+                                        <>
+                                            <div>
+                                                <label className="text-slate-300 text-sm font-medium block mb-2">Confirm Password</label>
+                                                <input
+                                                    type="password"
+                                                    value={formData.confirmPassword}
+                                                    onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
+                                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                                                    placeholder="Confirm password"
+                                                />
+                                            </div>
+
+                                            <div>
+                                                <label className="text-slate-300 text-sm font-medium block mb-2">Phone Number</label>
+                                                <input
+                                                    type="tel"
+                                                    value={formData.phone}
+                                                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                                                    placeholder="10-digit phone number"
+                                                />
+                                            </div>
+
+                                            <div>
+                                                <label className="text-slate-300 text-sm font-medium block mb-2">Qualification</label>
+                                                <select
+                                                    value={formData.qualification}
+                                                    onChange={(e) => setFormData({...formData, qualification: e.target.value})}
+                                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                                                >
+                                                    <option value="">Select Qualification</option>
+                                                    <option value="10th">10th Pass</option>
+                                                    <option value="12th">12th Pass</option>
+                                                    <option value="diploma">Diploma</option>
+                                                    <option value="bachelors">Bachelor's Degree</option>
+                                                    <option value="masters">Master's Degree</option>
+                                                </select>
+                                            </div>
+                                        </>
+                                    )}
+
+                                    <button
+                                        type="submit"
+                                        className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors mt-6"
+                                    >
+                                        {isLogin ? 'Login' : 'Create Account'}
+                                    </button>
+                                </form>
+
+                                <div className="mt-4 text-center">
+                                    <button
+                                        onClick={() => {
+                                            setIsLogin(!isLogin);
+                                            resetForm();
+                                        }}
+                                        className="text-blue-400 hover:text-blue-300 text-sm"
+                                    >
+                                        {isLogin ? "Don't have account? Register here" : 'Already have account? Login here'}
+                                    </button>
+                                </div>
+
+                                <button
+                                    onClick={() => {
+                                        setShowAuthModal(false);
+                                        resetForm();
+                                    }}
+                                    className="w-full mt-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors"
+                                >
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Main Content */}
+                    <main className="max-w-7xl mx-auto px-4 py-8">
+                        {/* User Welcome Section */}
+                        {currentUser && (
+                            <div className="bg-gradient-to-r from-blue-600/20 to-cyan-600/20 border border-blue-500/30 rounded-lg p-6 mb-8">
+                                <h3 className="text-xl font-bold text-white mb-2">Welcome, {currentUser.name}! 👋</h3>
+                                <div className="grid md:grid-cols-3 gap-4">
+                                    <div>
+                                        <p className="text-slate-400 text-sm">User ID</p>
+                                        <p className="text-blue-400 font-mono font-bold">{currentUser.userId}</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-slate-400 text-sm">Email</p>
+                                        <p className="text-white">{currentUser.email}</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-slate-400 text-sm">Saved Jobs</p>
+                                        <p className="text-emerald-400 font-bold text-lg">{savedJobs.length}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Search and Filter Section */}
+                        <div className="grid md:grid-cols-2 gap-4 mb-8">
+                            <div className="relative">
+                                <Search className="absolute left-4 top-3.5 text-slate-400" size={20} />
+                                <input
+                                    type="text"
+                                    placeholder="Search jobs by title or organization..."
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    className="w-full pl-12 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+                                />
+                            </div>
+
+                            <div className="flex items-center gap-2 flex-wrap">
+                                <Filter size={20} className="text-slate-400" />
+                                <select
+                                    value={categoryFilter}
+                                    onChange={(e) => setCategoryFilter(e.target.value)}
+                                    className="flex-1 px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
+                                >
+                                    {categories.map(cat => (
+                                        <option key={cat} value={cat}>
+                                            {cat === 'all' ? 'All Categories' : cat}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div className="mb-6 text-slate-300 text-sm font-medium">
+                            Showing {filteredJobs.length} of {jobs.length} jobs
+                        </div>
+
+                        {/* Jobs Grid */}
+                        {!loading && filteredJobs.length > 0 && (
+                            <div className="grid gap-4">
+                                {filteredJobs.map((job, index) => {
+                                    const daysLeft = daysUntilDeadline(job.applicationDeadline);
+                                    const isUrgent = daysLeft <= 7;
+                                    const isSaved = savedJobs.includes(job.id);
+
+                                    return (
+                                        <div
+                                            key={job.id}
+                                            className="group bg-gradient-to-br from-slate-800 to-slate-800/50 border border-slate-700 hover:border-blue-500/50 rounded-lg p-6 transition-all hover:shadow-lg hover:shadow-blue-500/10"
+                                        >
+                                            <div className="flex items-start justify-between mb-4">
+                                                <div className="flex-1">
+                                                    <h2 className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors mb-1">
+                                                        {job.title}
+                                                    </h2>
+                                                    <p className="text-slate-400 text-sm">{job.organization}</p>
+                                                </div>
+                                                <div className="flex items-center gap-2">
+                                                    <button
+                                                        onClick={() => toggleSaveJob(job.id)}
+                                                        className={`p-2 rounded-lg transition-colors ${isSaved ? 'bg-red-600/20 text-red-400' : 'bg-slate-700 text-slate-400 hover:text-slate-300'}`}
+                                                    >
+                                                        <Heart size={20} fill={isSaved ? 'currentColor' : 'none'} />
+                                                    </button>
+                                                    <span className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-medium border border-blue-500/30">
+                                                        {job.category}
+                                                    </span>
+                                                    {isUrgent && (
+                                                        <span className="px-3 py-1 bg-red-500/20 text-red-300 rounded-full text-xs font-medium border border-red-500/30 animate-pulse">
+                                                            Urgent
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            </div>
+
+                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                                                <div>
+                                                    <p className="text-slate-500 text-xs uppercase tracking-wider mb-1">Vacancies</p>
+                                                    <p className="text-white font-bold text-lg">{job.vacancies}</p>
+                                                </div>
+                                                <div>
+                                                    <p className="text-slate-500 text-xs uppercase tracking-wider mb-1">Salary</p>
+                                                    <p className="text-emerald-400 font-semibold">{job.salary}</p>
+                                                </div>
+                                                <div>
+                                                    <p className="text-slate-500 text-xs uppercase tracking-wider mb-1">Qualification</p>
+                                                    <p className="text-white text-sm">{job.qualification}</p>
+                                                </div>
+                                                <div>
+                                                    <p className="text-slate-500 text-xs uppercase tracking-wider mb-1">Location</p>
+                                                    <p className="text-white text-sm flex items-center gap-1">
+                                                        <MapPin size={14} className="inline" /> {job.location}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div className="flex items-center justify-between pt-4 border-t border-slate-700">
+                                                <div className="flex items-center gap-6 text-sm">
+                                                    <span className={`flex items-center gap-1 ${isUrgent ? 'text-red-400 font-bold' : 'text-slate-400'}`}>
+                                                        <Clock size={16} />
+                                                        {daysLeft > 0 ? `${daysLeft} days left` : 'Expired'}
+                                                    </span>
+                                                    <span className="text-slate-500">
+                                                        Posted: {job.postedDate}
+                                                    </span>
+                                                </div>
+                                                <a
+                                                    href={job.link}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm font-medium"
+                                                >
+                                                    Apply Now
+                                                    <ExternalLink size={16} />
+                                                </a>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        )}
+
+                        {!loading && filteredJobs.length === 0 && (
+                            <div className="text-center py-16">
+                                <p className="text-slate-400 text-lg">No jobs found matching your search.</p>
+                            </div>
+                        )}
+                    </main>
+
+                    {/* Footer */}
+                    <footer className="border-t border-slate-700/50 bg-slate-900/50 mt-12">
+                        <div className="max-w-7xl mx-auto px-4 py-8 text-center text-slate-500 text-sm">
+                            <p>Government Job Portal | Latest Sarkari Jobs in India</p>
+                            <p className="mt-2">Secure | Verified | Always Updated</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<SarkariJobPortal />);
+    </script>
+
+    <script>
+        // Babel transformation
+    </script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</body>
+</html>
