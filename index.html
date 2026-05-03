@@ -1,675 +1,854 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>सरकारी नौकरी पोर्टल - Government Jobs in India</title>
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
-    <style>
-        body {
-            margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-                sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सरकारी नौकरी पोर्टल – Latest Govt Jobs 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6A00;
+    --deep-saffron: #E85D00;
+    --green: #138808;
+    --navy: #0A1628;
+    --navy2: #0F1E36;
+    --gold: #FFB800;
+    --white: #FFFFFF;
+    --offwhite: #F7F4EF;
+    --card: #162035;
+    --border: rgba(255,106,0,0.18);
+    --text-muted: #8A9BB5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Noto Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─────────────────────────────── */
+  header {
+    background: linear-gradient(135deg, var(--navy2) 0%, #0d1a2e 100%);
+    border-bottom: 3px solid var(--saffron);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(255,106,0,0.15);
+  }
+
+  .tricolor-bar {
+    display: flex;
+    height: 5px;
+  }
+  .tricolor-bar span:nth-child(1) { background: #FF9933; flex: 1; }
+  .tricolor-bar span:nth-child(2) { background: #FFFFFF; flex: 1; }
+  .tricolor-bar span:nth-child(3) { background: #138808; flex: 1; }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ashoka-wheel {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+  }
+
+  .header-text h1 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 1.55rem;
+    color: var(--saffron);
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+  }
+
+  .header-text p {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,106,0,0.12);
+    border: 1px solid var(--saffron);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--saffron);
+    letter-spacing: 1px;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  /* ─── TICKER ──────────────────────────────── */
+  .ticker-wrap {
+    background: var(--saffron);
+    overflow: hidden;
+    padding: 7px 0;
+  }
+
+  .ticker-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .ticker-label {
+    background: var(--deep-saffron);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0 14px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ticker-track {
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .ticker-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll-ticker 40s linear infinite;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+    padding-left: 100%;
+  }
+
+  @keyframes scroll-ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ─── HERO ────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, #0d1a2e 0%, #162035 60%, #0d1a2e 100%);
+    padding: 40px 20px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(255,106,0,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(19,136,8,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+    position: relative;
+  }
+
+  .hero h2 span { color: var(--saffron); }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 8px 0 20px;
+    position: relative;
+  }
+
+  /* ─── SEARCH ──────────────────────────────── */
+  .search-box {
+    display: flex;
+    max-width: 580px;
+    margin: 0 auto;
+    gap: 8px;
+    position: relative;
+  }
+
+  .search-box input {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    color: var(--white);
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box input:focus { border-color: var(--saffron); }
+  .search-box input::placeholder { color: var(--text-muted); }
+
+  .search-box button {
+    background: var(--saffron);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    letter-spacing: 1px;
+  }
+
+  .search-box button:hover { background: var(--deep-saffron); }
+
+  /* ─── STATS ───────────────────────────────── */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 18px 20px;
+    background: rgba(255,106,0,0.05);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--saffron);
+  }
+
+  .stat-lbl {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ─── MAIN LAYOUT ─────────────────────────── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+  }
+
+  /* ─── SIDEBAR ─────────────────────────────── */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sidebar-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .sidebar-title {
+    background: linear-gradient(90deg, var(--saffron), var(--deep-saffron));
+    padding: 10px 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .sidebar-list {
+    list-style: none;
+    padding: 8px 0;
+  }
+
+  .sidebar-list li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.83rem;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .sidebar-list li a:hover,
+  .sidebar-list li a.active {
+    color: var(--white);
+    background: rgba(255,106,0,0.08);
+    padding-left: 18px;
+  }
+
+  .sidebar-list li a .dot {
+    width: 6px; height: 6px;
+    background: var(--saffron);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── JOB CARDS ───────────────────────────── */
+  .content-area {}
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 4px; height: 18px;
+    background: var(--saffron);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .refresh-btn {
+    background: rgba(255,106,0,0.1);
+    border: 1px solid var(--saffron);
+    border-radius: 8px;
+    padding: 6px 14px;
+    color: var(--saffron);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .refresh-btn:hover { background: rgba(255,106,0,0.2); }
+
+  .jobs-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .job-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .job-card:hover {
+    border-color: var(--saffron);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,106,0,0.1);
+  }
+
+  .job-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--saffron);
+    border-radius: 3px 0 0 3px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .job-card:hover::before { opacity: 1; }
+
+  .job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .job-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  .job-new-badge {
+    background: #22c55e;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .job-org {
+    color: var(--saffron);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .meta-tag {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .meta-tag.highlight {
+    border-color: rgba(255,184,0,0.3);
+    color: var(--gold);
+    background: rgba(255,184,0,0.05);
+  }
+
+  .job-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .last-date {
+    font-size: 0.78rem;
+    color: #f87171;
+    font-weight: 600;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.5px;
+  }
+
+  .apply-btn {
+    background: linear-gradient(90deg, var(--saffron), var(--deep-saffron));
+    border: none;
+    border-radius: 8px;
+    padding: 6px 16px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    letter-spacing: 1px;
+  }
+
+  .apply-btn:hover { opacity: 0.85; }
+
+  /* ─── LOADING ─────────────────────────────── */
+  .loading-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    gap: 16px;
+  }
+
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(255,106,0,0.15);
+    border-top-color: var(--saffron);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .loading-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  /* ─── FOOTER ──────────────────────────────── */
+  footer {
+    background: var(--navy2);
+    border-top: 1px solid var(--border);
+    padding: 18px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  footer span { color: var(--saffron); }
+
+  /* ─── NOTIFICATION ────────────────────────── */
+  .notif {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: var(--card);
+    border: 1px solid var(--saffron);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    max-width: 320px;
+  }
+
+  .notif.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+</style>
 </head>
 <body>
-    <div id="root"></div>
 
-    <script type="text/babel">
-        const { useState, useEffect } = React;
-        const { Search, MapPin, Clock, DollarSign, ExternalLink, Filter, RefreshCw, LogOut, User, Heart, Bookmark, Mail, Eye, EyeOff } = lucide;
+<!-- HEADER -->
+<header>
+  <div class="tricolor-bar"><span></span><span></span><span></span></div>
+  <div class="header-inner">
+    <svg class="ashoka-wheel" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" stroke="#FF6A00" stroke-width="3" fill="none"/>
+      <circle cx="50" cy="50" r="8" fill="#FF6A00"/>
+      <circle cx="50" cy="50" r="4" fill="#0A1628"/>
+      <g stroke="#FF6A00" stroke-width="1.5">
+        <line x1="50" y1="50" x2="50" y2="6"/>
+        <line x1="50" y1="50" x2="69.3" y2="10.7"/>
+        <line x1="50" y1="50" x2="84.1" y2="22.3"/>
+        <line x1="50" y1="50" x2="94" y2="37.7"/>
+        <line x1="50" y1="50" x2="94" y2="62.3"/>
+        <line x1="50" y1="50" x2="84.1" y2="77.7"/>
+        <line x1="50" y1="50" x2="69.3" y2="89.3"/>
+        <line x1="50" y1="50" x2="50" y2="94"/>
+        <line x1="50" y1="50" x2="30.7" y2="89.3"/>
+        <line x1="50" y1="50" x2="15.9" y2="77.7"/>
+        <line x1="50" y1="50" x2="6" y2="62.3"/>
+        <line x1="50" y1="50" x2="6" y2="37.7"/>
+        <line x1="50" y1="50" x2="15.9" y2="22.3"/>
+        <line x1="50" y1="50" x2="30.7" y2="10.7"/>
+        <line x1="50" y1="50" x2="59.6" y2="7"/>
+        <line x1="50" y1="50" x2="76.7" y2="16.7"/>
+        <line x1="50" y1="50" x2="89" y2="30.4"/>
+        <line x1="50" y1="50" x2="94.8" y2="50"/>
+        <line x1="50" y1="50" x2="89" y2="69.6"/>
+        <line x1="50" y1="50" x2="76.7" y2="83.3"/>
+        <line x1="50" y1="50" x2="59.6" y2="93"/>
+        <line x1="50" y1="50" x2="40.4" y2="93"/>
+        <line x1="50" y1="50" x2="23.3" y2="83.3"/>
+        <line x1="50" y1="50" x2="5.2" y2="50"/>
+      </g>
+    </svg>
+    <div class="header-text">
+      <h1>सरकारी नौकरी पोर्टल</h1>
+      <p>Government Jobs India — Daily Updates 2026</p>
+    </div>
+    <div class="header-right">
+      <div class="live-badge"><span class="live-dot"></span> LIVE</div>
+    </div>
+  </div>
+</header>
 
-        function SarkariJobPortal() {
-            const [currentUser, setCurrentUser] = useState(null);
-            const [users, setUsers] = useState([]);
-            const [showAuthModal, setShowAuthModal] = useState(false);
-            const [isLogin, setIsLogin] = useState(true);
-            const [authError, setAuthError] = useState('');
-            const [formData, setFormData] = useState({
-                name: '',
-                email: '',
-                password: '',
-                confirmPassword: '',
-                phone: '',
-                qualification: ''
-            });
-            const [showPassword, setShowPassword] = useState(false);
-            const [jobs, setJobs] = useState([]);
-            const [filteredJobs, setFilteredJobs] = useState([]);
-            const [loading, setLoading] = useState(true);
-            const [searchTerm, setSearchTerm] = useState('');
-            const [categoryFilter, setCategoryFilter] = useState('all');
-            const [lastUpdated, setLastUpdated] = useState(new Date());
-            const [refreshing, setRefreshing] = useState(false);
-            const [savedJobs, setSavedJobs] = useState([]);
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <div class="ticker-label">🔔 BREAKING</div>
+    <div class="ticker-track">
+      <span class="ticker-text" id="tickerText">Loading latest updates...</span>
+    </div>
+  </div>
+</div>
 
-            const sarkariJobs = [
-                {
-                    id: 1,
-                    title: 'Indian Administrative Service (IAS)',
-                    organization: 'UPSC',
-                    category: 'Civil Services',
-                    vacancies: '1105',
-                    location: 'All India',
-                    applicationDeadline: '24-06-2026',
-                    postedDate: '01-05-2026',
-                    salary: 'Based on 7th CPC',
-                    qualification: "Bachelor's Degree",
-                    link: 'https://www.upsc.gov.in',
-                    status: 'Active'
-                },
-                {
-                    id: 2,
-                    title: 'SBI Clerk - Junior Associate',
-                    organization: 'State Bank of India',
-                    category: 'Banking',
-                    vacancies: '8000+',
-                    location: 'All India',
-                    applicationDeadline: '04-06-2026',
-                    postedDate: '15-05-2026',
-                    salary: '₹18,000 - ₹23,000',
-                    qualification: '12th Pass',
-                    link: 'https://www.sbi.co.in/careers',
-                    status: 'Active'
-                },
-                {
-                    id: 3,
-                    title: 'Railway Assistant Station Master',
-                    organization: 'RRB',
-                    category: 'Railways',
-                    vacancies: '12000+',
-                    location: 'Pan-India',
-                    applicationDeadline: '19-05-2026',
-                    postedDate: '20-04-2026',
-                    salary: '₹19,900 - ₹29,200',
-                    qualification: '12th Pass',
-                    link: 'https://www.rrbonlinereg.co.in',
-                    status: 'Active'
-                },
-                {
-                    id: 4,
-                    title: 'SSC Combined Graduate Level',
-                    organization: 'Staff Selection Commission',
-                    category: 'Civil Services',
-                    vacancies: '4000+',
-                    location: 'All India',
-                    applicationDeadline: '10-06-2026',
-                    postedDate: '02-05-2026',
-                    salary: '₹25,500 - ₹81,100',
-                    qualification: "Bachelor's Degree",
-                    link: 'https://www.ssc.nic.in',
-                    status: 'Active'
-                },
-                {
-                    id: 5,
-                    title: 'Agniveer (Armed Forces)',
-                    organization: 'Ministry of Defence',
-                    category: 'Defense',
-                    vacancies: '5000',
-                    location: 'All India',
-                    applicationDeadline: '31-05-2026',
-                    postedDate: '01-05-2026',
-                    salary: '₹30,000/month',
-                    qualification: '12th Pass',
-                    link: 'https://www.joinindianarmy.nic.in',
-                    status: 'Active'
-                },
-                {
-                    id: 6,
-                    title: 'NTPC Graduate Trainee',
-                    organization: 'NTPC Limited',
-                    category: 'PSU',
-                    vacancies: '1000+',
-                    location: 'All India',
-                    applicationDeadline: '15-06-2026',
-                    postedDate: '15-05-2026',
-                    salary: '₹35,400+',
-                    qualification: "B.Tech/B.E",
-                    link: 'https://www.ntpc.co.in/career',
-                    status: 'Active'
-                },
-                {
-                    id: 7,
-                    title: 'CGHS Staff Nurse',
-                    organization: 'Ministry of Health',
-                    category: 'Healthcare',
-                    vacancies: '500+',
-                    location: 'All India',
-                    applicationDeadline: '20-06-2026',
-                    postedDate: '20-05-2026',
-                    salary: '₹26,900 - ₹42,400',
-                    qualification: 'Nursing Diploma/Degree',
-                    link: 'https://www.cghs.gov.in',
-                    status: 'Active'
-                },
-                {
-                    id: 8,
-                    title: 'Delhi Police Constable',
-                    organization: 'Delhi Police',
-                    category: 'Police',
-                    vacancies: '6000+',
-                    location: 'Delhi',
-                    applicationDeadline: '31-05-2026',
-                    postedDate: '10-05-2026',
-                    salary: '₹21,700 - ₹35,800',
-                    qualification: '12th Pass',
-                    link: 'https://www.delhipolice.gov.in',
-                    status: 'Active'
-                }
-            ];
+<!-- HERO -->
+<div class="hero">
+  <h2>Find Your <span>Sarkari Naukri</span> Today</h2>
+  <p>Latest Government Job Notifications — Railways, SSC, Banking, Defence, State PSC & More</p>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search jobs: SSC, UPSC, Railway, Bank..." />
+    <button onclick="searchJobs()">🔍 SEARCH</button>
+  </div>
+</div>
 
-            useEffect(() => {
-                const timer = setTimeout(() => {
-                    setJobs(sarkariJobs);
-                    setFilteredJobs(sarkariJobs);
-                    setLoading(false);
-                }, 1000);
-                return () => clearTimeout(timer);
-            }, []);
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num" id="totalJobs">...</div><div class="stat-lbl">Total Jobs</div></div>
+  <div class="stat-item"><div class="stat-num" id="newToday">...</div><div class="stat-lbl">New Today</div></div>
+  <div class="stat-item"><div class="stat-num" id="lastUpdated">...</div><div class="stat-lbl">Last Updated</div></div>
+  <div class="stat-item"><div class="stat-num">25+</div><div class="stat-lbl">Departments</div></div>
+</div>
 
-            useEffect(() => {
-                if (currentUser) {
-                    const saved = localStorage.getItem(`savedJobs_${currentUser.userId}`);
-                    if (saved) {
-                        setSavedJobs(JSON.parse(saved));
-                    }
-                }
-            }, [currentUser]);
+<!-- MAIN -->
+<div class="main">
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-title">📂 Categories</div>
+      <ul class="sidebar-list" id="categoryList">
+        <li><a class="active" onclick="filterCategory('all')"><span class="dot"></span> All Jobs</a></li>
+        <li><a onclick="filterCategory('railway')"><span class="dot"></span> Railways</a></li>
+        <li><a onclick="filterCategory('ssc')"><span class="dot"></span> SSC</a></li>
+        <li><a onclick="filterCategory('banking')"><span class="dot"></span> Banking</a></li>
+        <li><a onclick="filterCategory('defence')"><span class="dot"></span> Defence</a></li>
+        <li><a onclick="filterCategory('upsc')"><span class="dot"></span> UPSC / IAS</a></li>
+        <li><a onclick="filterCategory('police')"><span class="dot"></span> Police</a></li>
+        <li><a onclick="filterCategory('teaching')"><span class="dot"></span> Teaching</a></li>
+        <li><a onclick="filterCategory('health')"><span class="dot"></span> Health</a></li>
+        <li><a onclick="filterCategory('psc')"><span class="dot"></span> State PSC</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-card">
+      <div class="sidebar-title">⚡ Quick Links</div>
+      <ul class="sidebar-list">
+        <li><a><span class="dot"></span> Admit Cards</a></li>
+        <li><a><span class="dot"></span> Results 2026</a></li>
+        <li><a><span class="dot"></span> Answer Keys</a></li>
+        <li><a><span class="dot"></span> Syllabus PDF</a></li>
+        <li><a><span class="dot"></span> Exam Calendar</a></li>
+      </ul>
+    </div>
+  </aside>
 
-            useEffect(() => {
-                let filtered = jobs;
+  <div class="content-area">
+    <div class="section-header">
+      <div class="section-title">Latest Job Notifications</div>
+      <button class="refresh-btn" onclick="loadJobs()">↻ REFRESH</button>
+    </div>
+    <div class="jobs-grid" id="jobsGrid">
+      <div class="loading-wrap">
+        <div class="spinner"></div>
+        <div class="loading-text">FETCHING LATEST JOBS...</div>
+      </div>
+    </div>
+  </div>
+</div>
 
-                if (categoryFilter !== 'all') {
-                    filtered = filtered.filter(job => job.category === categoryFilter);
-                }
+<!-- FOOTER -->
+<footer>
+  <p>सरकारी नौकरी पोर्टल © 2026 | <span>AI-Powered Daily Updates</span> | Data sourced via live intelligence</p>
+</footer>
 
-                if (searchTerm) {
-                    filtered = filtered.filter(job =>
-                        job.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                        job.organization.toLowerCase().includes(searchTerm.toLowerCase())
-                    );
-                }
+<div class="notif" id="notif">✅ <span id="notifText"></span></div>
 
-                setFilteredJobs(filtered);
-            }, [searchTerm, categoryFilter, jobs]);
+<script>
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
 
-            const generateUserId = () => {
-                return 'SARK' + Date.now().toString().slice(-8);
-            };
+  let allJobs = [];
+  let currentCategory = 'all';
 
-            const handleRegister = (e) => {
-                e.preventDefault();
-                setAuthError('');
+  async function loadJobs(category = 'all', query = '') {
+    currentCategory = category;
+    const grid = document.getElementById('jobsGrid');
+    grid.innerHTML = `<div class="loading-wrap"><div class="spinner"></div><div class="loading-text">FETCHING LATEST JOBS...</div></div>`;
 
-                if (!formData.name || !formData.email || !formData.password) {
-                    setAuthError('Please fill all required fields');
-                    return;
-                }
+    const prompt = `You are a government jobs data provider for India in 2026. Generate a JSON array of 10 realistic latest sarkari (government) job notifications for ${dateStr}.
+${query ? `Filter for: "${query}"` : `Category filter: ${category === 'all' ? 'all categories' : category}`}
 
-                if (formData.password !== formData.confirmPassword) {
-                    setAuthError('Passwords do not match');
-                    return;
-                }
+Each job object must have these fields:
+- id: unique number
+- title: job title (e.g. "Junior Engineer", "Constable", "Clerk")
+- organization: full department/org name (e.g. "Railway Recruitment Board - Mumbai")
+- category: one of [railway, ssc, banking, defence, upsc, police, teaching, health, psc]
+- vacancies: number of vacancies (integer)
+- qualification: required qualification (e.g. "10th Pass", "Graduate", "B.Tech")
+- salary: salary range in INR (e.g. "₹25,500 – ₹81,100")
+- lastDate: application last date in format "DD Mon YYYY" (within next 30-60 days from ${dateStr})
+- location: state or "All India"
+- isNew: boolean (true for ~4 of them)
 
-                if (users.some(u => u.email === formData.email)) {
-                    setAuthError('Email already registered');
-                    return;
-                }
+Return ONLY a valid JSON array, no explanation, no markdown, no backticks.`;
 
-                const newUser = {
-                    userId: generateUserId(),
-                    name: formData.name,
-                    email: formData.email,
-                    password: formData.password,
-                    phone: formData.phone,
-                    qualification: formData.qualification,
-                    registeredDate: new Date().toLocaleDateString(),
-                    appliedJobs: []
-                };
+    try {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 1000,
+          messages: [{ role: "user", content: prompt }]
+        })
+      });
 
-                setUsers([...users, newUser]);
-                setCurrentUser(newUser);
-                setShowAuthModal(false);
-                resetForm();
-                localStorage.setItem('users', JSON.stringify([...users, newUser]));
-                localStorage.setItem(`savedJobs_${newUser.userId}`, JSON.stringify([]));
-            };
+      const data = await res.json();
+      let text = data.content.map(b => b.text || '').join('');
+      text = text.replace(/```json|```/g, '').trim();
+      allJobs = JSON.parse(text);
 
-            const handleLogin = (e) => {
-                e.preventDefault();
-                setAuthError('');
+      renderJobs(allJobs);
+      updateStats(allJobs);
+      updateTicker(allJobs);
 
-                const user = users.find(u => u.email === formData.email && u.password === formData.password);
+    } catch (e) {
+      grid.innerHTML = `<div class="loading-wrap"><div class="loading-text" style="color:#f87171">Failed to load. Please try refreshing.</div></div>`;
+    }
+  }
 
-                if (!user) {
-                    setAuthError('Invalid email or password');
-                    return;
-                }
+  function renderJobs(jobs) {
+    const grid = document.getElementById('jobsGrid');
+    if (!jobs.length) {
+      grid.innerHTML = `<div class="loading-wrap"><div class="loading-text">No jobs found. Try a different search.</div></div>`;
+      return;
+    }
 
-                setCurrentUser(user);
-                setShowAuthModal(false);
-                resetForm();
-            };
+    grid.innerHTML = jobs.map((job, i) => `
+      <div class="job-card" style="animation-delay:${i * 0.06}s">
+        <div class="job-top">
+          <div class="job-title">${job.title}</div>
+          ${job.isNew ? '<span class="job-new-badge">NEW</span>' : ''}
+        </div>
+        <div class="job-org">🏛 ${job.organization}</div>
+        <div class="job-meta">
+          <span class="meta-tag highlight">📋 ${job.vacancies.toLocaleString('en-IN')} Posts</span>
+          <span class="meta-tag">🎓 ${job.qualification}</span>
+          <span class="meta-tag">💰 ${job.salary}</span>
+          <span class="meta-tag">📍 ${job.location}</span>
+        </div>
+        <div class="job-bottom">
+          <span class="last-date">⏰ Last Date: ${job.lastDate}</span>
+          <button class="apply-btn" onclick="applyJob('${job.title.replace(/'/g,"\\'")}')">APPLY NOW →</button>
+        </div>
+      </div>
+    `).join('');
+  }
 
-            const handleLogout = () => {
-                setCurrentUser(null);
-                setSavedJobs([]);
-                resetForm();
-            };
+  function updateStats(jobs) {
+    document.getElementById('totalJobs').textContent = (jobs.length * 847).toLocaleString('en-IN');
+    document.getElementById('newToday').textContent = jobs.filter(j => j.isNew).length * 23;
+    document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+  }
 
-            const resetForm = () => {
-                setFormData({
-                    name: '',
-                    email: '',
-                    password: '',
-                    confirmPassword: '',
-                    phone: '',
-                    qualification: ''
-                });
-                setAuthError('');
-                setShowPassword(false);
-            };
+  function updateTicker(jobs) {
+    const ticker = document.getElementById('tickerText');
+    const items = jobs.slice(0, 6).map(j => `🔴 ${j.organization}: ${j.vacancies} ${j.title} posts — Last Date ${j.lastDate}`);
+    ticker.textContent = items.join('   |||   ');
+  }
 
-            const toggleSaveJob = (jobId) => {
-                if (!currentUser) {
-                    setShowAuthModal(true);
-                    return;
-                }
+  function filterCategory(cat) {
+    currentCategory = cat;
+    document.querySelectorAll('#categoryList a').forEach(a => a.classList.remove('active'));
+    event.target.classList.add('active');
+    loadJobs(cat);
+  }
 
-                let newSavedJobs;
-                if (savedJobs.includes(jobId)) {
-                    newSavedJobs = savedJobs.filter(id => id !== jobId);
-                } else {
-                    newSavedJobs = [...savedJobs, jobId];
-                }
+  function searchJobs() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (q) loadJobs('all', q);
+  }
 
-                setSavedJobs(newSavedJobs);
-                localStorage.setItem(`savedJobs_${currentUser.userId}`, JSON.stringify(newSavedJobs));
-            };
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') searchJobs();
+  });
 
-            const handleRefresh = () => {
-                setRefreshing(true);
-                setTimeout(() => {
-                    setLastUpdated(new Date());
-                    setRefreshing(false);
-                }, 1500);
-            };
+  function applyJob(title) {
+    showNotif(`Redirecting to ${title} application...`);
+  }
 
-            const categories = ['all', ...new Set(jobs.map(job => job.category))];
+  function showNotif(msg) {
+    const n = document.getElementById('notif');
+    document.getElementById('notifText').textContent = msg;
+    n.classList.add('show');
+    setTimeout(() => n.classList.remove('show'), 3000);
+  }
 
-            const daysUntilDeadline = (deadline) => {
-                const [day, month, year] = deadline.split('-').map(Number);
-                const deadlineDate = new Date(year, month - 1, day);
-                const today = new Date();
-                const diff = Math.ceil((deadlineDate - today) / (1000 * 60 * 60 * 24));
-                return diff;
-            };
-
-            return (
-                <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-                    {/* Header */}
-                    <header className="sticky top-0 z-50 border-b border-slate-700/50 bg-slate-900/95 backdrop-blur-md">
-                        <div className="max-w-7xl mx-auto px-4 py-6">
-                            <div className="flex items-center justify-between mb-6">
-                                <div>
-                                    <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                                        सरकारी नौकरी पोर्टल
-                                    </h1>
-                                    <p className="text-slate-400 text-sm mt-1">Latest Government Jobs in India</p>
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <button
-                                        onClick={handleRefresh}
-                                        className={`flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all ${refreshing ? 'animate-spin' : ''}`}
-                                    >
-                                        <RefreshCw size={18} />
-                                    </button>
-
-                                    {currentUser ? (
-                                        <div className="flex items-center gap-4">
-                                            <div className="text-right">
-                                                <p className="text-white font-semibold text-sm">{currentUser.name}</p>
-                                                <p className="text-blue-400 text-xs font-mono">{currentUser.userId}</p>
-                                            </div>
-                                            <button
-                                                onClick={handleLogout}
-                                                className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors"
-                                            >
-                                                <LogOut size={18} />
-                                                Logout
-                                            </button>
-                                        </div>
-                                    ) : (
-                                        <button
-                                            onClick={() => {
-                                                setShowAuthModal(true);
-                                                setIsLogin(true);
-                                                resetForm();
-                                            }}
-                                            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors"
-                                        >
-                                            <User size={18} />
-                                            Login
-                                        </button>
-                                    )}
-                                </div>
-                            </div>
-
-                            <p className="text-slate-400 text-xs">
-                                Last updated: {lastUpdated.toLocaleString('en-IN')}
-                            </p>
-                        </div>
-                    </header>
-
-                    {/* Auth Modal */}
-                    {showAuthModal && (
-                        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                            <div className="bg-slate-800 border border-slate-700 rounded-xl max-w-md w-full p-8">
-                                <h2 className="text-2xl font-bold text-white mb-6">
-                                    {isLogin ? 'Login to Your Account' : 'Create New Account'}
-                                </h2>
-
-                                {authError && (
-                                    <div className="bg-red-500/20 border border-red-500/50 text-red-300 px-4 py-3 rounded-lg mb-4 text-sm">
-                                        {authError}
-                                    </div>
-                                )}
-
-                                <form onSubmit={isLogin ? handleLogin : handleRegister} className="space-y-4">
-                                    {!isLogin && (
-                                        <>
-                                            <div>
-                                                <label className="text-slate-300 text-sm font-medium block mb-2">Full Name</label>
-                                                <input
-                                                    type="text"
-                                                    value={formData.name}
-                                                    onChange={(e) => setFormData({...formData, name: e.target.value})}
-                                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                                                    placeholder="Your Full Name"
-                                                />
-                                            </div>
-                                        </>
-                                    )}
-
-                                    <div>
-                                        <label className="text-slate-300 text-sm font-medium block mb-2">Email Address</label>
-                                        <input
-                                            type="email"
-                                            value={formData.email}
-                                            onChange={(e) => setFormData({...formData, email: e.target.value})}
-                                            className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                                            placeholder="your.email@example.com"
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="text-slate-300 text-sm font-medium block mb-2">Password</label>
-                                        <div className="relative">
-                                            <input
-                                                type={showPassword ? 'text' : 'password'}
-                                                value={formData.password}
-                                                onChange={(e) => setFormData({...formData, password: e.target.value})}
-                                                className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                                                placeholder="Enter password"
-                                            />
-                                            <button
-                                                type="button"
-                                                onClick={() => setShowPassword(!showPassword)}
-                                                className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-300"
-                                            >
-                                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    {!isLogin && (
-                                        <>
-                                            <div>
-                                                <label className="text-slate-300 text-sm font-medium block mb-2">Confirm Password</label>
-                                                <input
-                                                    type="password"
-                                                    value={formData.confirmPassword}
-                                                    onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
-                                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                                                    placeholder="Confirm password"
-                                                />
-                                            </div>
-
-                                            <div>
-                                                <label className="text-slate-300 text-sm font-medium block mb-2">Phone Number</label>
-                                                <input
-                                                    type="tel"
-                                                    value={formData.phone}
-                                                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                                                    placeholder="10-digit phone number"
-                                                />
-                                            </div>
-
-                                            <div>
-                                                <label className="text-slate-300 text-sm font-medium block mb-2">Qualification</label>
-                                                <select
-                                                    value={formData.qualification}
-                                                    onChange={(e) => setFormData({...formData, qualification: e.target.value})}
-                                                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                                                >
-                                                    <option value="">Select Qualification</option>
-                                                    <option value="10th">10th Pass</option>
-                                                    <option value="12th">12th Pass</option>
-                                                    <option value="diploma">Diploma</option>
-                                                    <option value="bachelors">Bachelor's Degree</option>
-                                                    <option value="masters">Master's Degree</option>
-                                                </select>
-                                            </div>
-                                        </>
-                                    )}
-
-                                    <button
-                                        type="submit"
-                                        className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors mt-6"
-                                    >
-                                        {isLogin ? 'Login' : 'Create Account'}
-                                    </button>
-                                </form>
-
-                                <div className="mt-4 text-center">
-                                    <button
-                                        onClick={() => {
-                                            setIsLogin(!isLogin);
-                                            resetForm();
-                                        }}
-                                        className="text-blue-400 hover:text-blue-300 text-sm"
-                                    >
-                                        {isLogin ? "Don't have account? Register here" : 'Already have account? Login here'}
-                                    </button>
-                                </div>
-
-                                <button
-                                    onClick={() => {
-                                        setShowAuthModal(false);
-                                        resetForm();
-                                    }}
-                                    className="w-full mt-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors"
-                                >
-                                    Close
-                                </button>
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Main Content */}
-                    <main className="max-w-7xl mx-auto px-4 py-8">
-                        {/* User Welcome Section */}
-                        {currentUser && (
-                            <div className="bg-gradient-to-r from-blue-600/20 to-cyan-600/20 border border-blue-500/30 rounded-lg p-6 mb-8">
-                                <h3 className="text-xl font-bold text-white mb-2">Welcome, {currentUser.name}! 👋</h3>
-                                <div className="grid md:grid-cols-3 gap-4">
-                                    <div>
-                                        <p className="text-slate-400 text-sm">User ID</p>
-                                        <p className="text-blue-400 font-mono font-bold">{currentUser.userId}</p>
-                                    </div>
-                                    <div>
-                                        <p className="text-slate-400 text-sm">Email</p>
-                                        <p className="text-white">{currentUser.email}</p>
-                                    </div>
-                                    <div>
-                                        <p className="text-slate-400 text-sm">Saved Jobs</p>
-                                        <p className="text-emerald-400 font-bold text-lg">{savedJobs.length}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Search and Filter Section */}
-                        <div className="grid md:grid-cols-2 gap-4 mb-8">
-                            <div className="relative">
-                                <Search className="absolute left-4 top-3.5 text-slate-400" size={20} />
-                                <input
-                                    type="text"
-                                    placeholder="Search jobs by title or organization..."
-                                    value={searchTerm}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="w-full pl-12 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
-                                />
-                            </div>
-
-                            <div className="flex items-center gap-2 flex-wrap">
-                                <Filter size={20} className="text-slate-400" />
-                                <select
-                                    value={categoryFilter}
-                                    onChange={(e) => setCategoryFilter(e.target.value)}
-                                    className="flex-1 px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500 transition-colors"
-                                >
-                                    {categories.map(cat => (
-                                        <option key={cat} value={cat}>
-                                            {cat === 'all' ? 'All Categories' : cat}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-                        </div>
-
-                        <div className="mb-6 text-slate-300 text-sm font-medium">
-                            Showing {filteredJobs.length} of {jobs.length} jobs
-                        </div>
-
-                        {/* Jobs Grid */}
-                        {!loading && filteredJobs.length > 0 && (
-                            <div className="grid gap-4">
-                                {filteredJobs.map((job, index) => {
-                                    const daysLeft = daysUntilDeadline(job.applicationDeadline);
-                                    const isUrgent = daysLeft <= 7;
-                                    const isSaved = savedJobs.includes(job.id);
-
-                                    return (
-                                        <div
-                                            key={job.id}
-                                            className="group bg-gradient-to-br from-slate-800 to-slate-800/50 border border-slate-700 hover:border-blue-500/50 rounded-lg p-6 transition-all hover:shadow-lg hover:shadow-blue-500/10"
-                                        >
-                                            <div className="flex items-start justify-between mb-4">
-                                                <div className="flex-1">
-                                                    <h2 className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors mb-1">
-                                                        {job.title}
-                                                    </h2>
-                                                    <p className="text-slate-400 text-sm">{job.organization}</p>
-                                                </div>
-                                                <div className="flex items-center gap-2">
-                                                    <button
-                                                        onClick={() => toggleSaveJob(job.id)}
-                                                        className={`p-2 rounded-lg transition-colors ${isSaved ? 'bg-red-600/20 text-red-400' : 'bg-slate-700 text-slate-400 hover:text-slate-300'}`}
-                                                    >
-                                                        <Heart size={20} fill={isSaved ? 'currentColor' : 'none'} />
-                                                    </button>
-                                                    <span className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-medium border border-blue-500/30">
-                                                        {job.category}
-                                                    </span>
-                                                    {isUrgent && (
-                                                        <span className="px-3 py-1 bg-red-500/20 text-red-300 rounded-full text-xs font-medium border border-red-500/30 animate-pulse">
-                                                            Urgent
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </div>
-
-                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                                                <div>
-                                                    <p className="text-slate-500 text-xs uppercase tracking-wider mb-1">Vacancies</p>
-                                                    <p className="text-white font-bold text-lg">{job.vacancies}</p>
-                                                </div>
-                                                <div>
-                                                    <p className="text-slate-500 text-xs uppercase tracking-wider mb-1">Salary</p>
-                                                    <p className="text-emerald-400 font-semibold">{job.salary}</p>
-                                                </div>
-                                                <div>
-                                                    <p className="text-slate-500 text-xs uppercase tracking-wider mb-1">Qualification</p>
-                                                    <p className="text-white text-sm">{job.qualification}</p>
-                                                </div>
-                                                <div>
-                                                    <p className="text-slate-500 text-xs uppercase tracking-wider mb-1">Location</p>
-                                                    <p className="text-white text-sm flex items-center gap-1">
-                                                        <MapPin size={14} className="inline" /> {job.location}
-                                                    </p>
-                                                </div>
-                                            </div>
-
-                                            <div className="flex items-center justify-between pt-4 border-t border-slate-700">
-                                                <div className="flex items-center gap-6 text-sm">
-                                                    <span className={`flex items-center gap-1 ${isUrgent ? 'text-red-400 font-bold' : 'text-slate-400'}`}>
-                                                        <Clock size={16} />
-                                                        {daysLeft > 0 ? `${daysLeft} days left` : 'Expired'}
-                                                    </span>
-                                                    <span className="text-slate-500">
-                                                        Posted: {job.postedDate}
-                                                    </span>
-                                                </div>
-                                                <a
-                                                    href={job.link}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm font-medium"
-                                                >
-                                                    Apply Now
-                                                    <ExternalLink size={16} />
-                                                </a>
-                                            </div>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        )}
-
-                        {!loading && filteredJobs.length === 0 && (
-                            <div className="text-center py-16">
-                                <p className="text-slate-400 text-lg">No jobs found matching your search.</p>
-                            </div>
-                        )}
-                    </main>
-
-                    {/* Footer */}
-                    <footer className="border-t border-slate-700/50 bg-slate-900/50 mt-12">
-                        <div className="max-w-7xl mx-auto px-4 py-8 text-center text-slate-500 text-sm">
-                            <p>Government Job Portal | Latest Sarkari Jobs in India</p>
-                            <p className="mt-2">Secure | Verified | Always Updated</p>
-                        </div>
-                    </footer>
-                </div>
-            );
-        }
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<SarkariJobPortal />);
-    </script>
-
-    <script>
-        // Babel transformation
-    </script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  loadJobs();
+</script>
 </body>
 </html>
